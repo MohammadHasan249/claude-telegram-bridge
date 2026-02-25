@@ -151,7 +151,6 @@ To run the dashboard as part of your PM2 ecosystem, add this to `ecosystem.confi
 {
   name: 'dashboard-server',
   script: './web-dashboard/server/index.js',
-  cwd: '/Users/mohammadhasan/Desktop/Projects/telegram-claude-integration',
   watch: false,
   instances: 1,
   autorestart: true,

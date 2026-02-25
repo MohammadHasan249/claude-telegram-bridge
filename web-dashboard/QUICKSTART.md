@@ -5,14 +5,16 @@ Get your Kanban board dashboard up and running in 2 minutes!
 ## Prerequisites
 
 - Node.js installed
-- Existing Telegram bot setup (already done ✓)
+- Existing Telegram bot setup (already done if you followed the main README)
 - Terminal access
 
 ## Installation (One-Time Setup)
 
-Already done! Dependencies are installed:
-- ✓ Server dependencies
-- ✓ Client dependencies
+```bash
+# From project root
+cd web-dashboard/server && npm install
+cd ../client && npm install
+```
 
 ## Start the Dashboard
 
@@ -22,20 +24,20 @@ Open **two terminal windows**:
 
 **Terminal 1 - Backend Server:**
 ```bash
-cd /Users/mohammadhasan/Desktop/Projects/telegram-claude-integration/web-dashboard/server
+cd web-dashboard/server
 npm run dev
 ```
 
 You should see:
 ```
 🚀 Dashboard server running on http://localhost:3001
-📊 Queue file: /Users/mohammadhasan/.claude-telegram/queue.json
-💾 Database: /Users/mohammadhasan/.claude-telegram/conversations.db
+📊 Queue file: ~/.claude-telegram/queue.json
+💾 Database: ~/.claude-telegram/conversations.db
 ```
 
 **Terminal 2 - Frontend:**
 ```bash
-cd /Users/mohammadhasan/Desktop/Projects/telegram-claude-integration/web-dashboard/client
+cd web-dashboard/client
 npm run dev
 ```
 
@@ -51,7 +53,7 @@ VITE v5.0.8  ready in 500 ms
 ### Option 2: PM2 (Best for Production)
 
 ```bash
-cd /Users/mohammadhasan/Desktop/Projects/telegram-claude-integration
+# From project root
 pm2 restart ecosystem.config.js
 pm2 save
 ```
@@ -133,15 +135,15 @@ Change ports in:
 
 ## Next Steps
 
-✅ Dashboard is running
-✅ You can add tasks manually
-✅ Telegram tasks also appear here
-✅ Drag-and-drop to change status
-✅ Real-time updates via WebSocket
+- Dashboard is running
+- You can add tasks manually
+- Telegram tasks also appear here
+- Drag-and-drop to change status
+- Real-time updates via WebSocket
 
 **Try it out:**
 1. Send a message to your Telegram bot
 2. Watch it appear in the dashboard
 3. See status change as Claude processes it
 
-Enjoy your new Kanban board! 🎉
+Enjoy your new Kanban board!

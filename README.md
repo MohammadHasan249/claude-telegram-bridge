@@ -1,4 +1,4 @@
-# Telegram ↔ Claude Code Integration
+# Claude Telegram Bridge
 
 A system to interact with Claude Code through Telegram using a queue-based approach.
 
@@ -10,24 +10,33 @@ A system to interact with Claude Code through Telegram using a queue-based appro
 
 ## Setup
 
-### 1. Telegram Bot Setup
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/claude-telegram-bridge.git
+cd claude-telegram-bridge
+```
+
+### 2. Telegram Bot Setup
 
 1. Create a bot via [@BotFather](https://t.me/botfather)
 2. Get your bot token
-3. Add token to `~/.claude-telegram/config.json`:
+3. Create config directory and file:
+   ```bash
+   mkdir -p ~/.claude-telegram
+   ```
+4. Add token to `~/.claude-telegram/config.json`:
    ```json
    {
      "telegramBotToken": "YOUR_BOT_TOKEN_HERE",
      "allowedChatIds": [YOUR_TELEGRAM_USER_ID]
    }
    ```
-4. Get your Telegram user ID by messaging [@userinfobot](https://t.me/userinfobot)
+5. Get your Telegram user ID by messaging [@userinfobot](https://t.me/userinfobot)
 
-### 2. Install Dependencies
+### 3. Install Dependencies
 
 ```bash
-cd ~/Desktop/Projects/telegram-claude-integration
-
 # Telegram bot
 cd telegram-bot
 npm install
@@ -42,32 +51,30 @@ cd ../watcher
 npm install
 ```
 
-### 3. Configure Claude Code
+### 4. Configure Claude Code
 
-Add the MCP server to `~/.claude/settings.local.json`:
+Add the MCP server to `~/.claude/settings.local.json` (replace `<PROJECT_PATH>` with your actual path):
 
 ```json
 {
   "mcpServers": {
     "telegram": {
       "command": "node",
-      "args": ["/Users/mohammadhasan/Desktop/Projects/telegram-claude-integration/mcp-server/dist/index.js"],
+      "args": ["<PROJECT_PATH>/mcp-server/dist/index.js"],
       "env": {
-        "CONFIG_PATH": "/Users/mohammadhasan/.claude-telegram/config.json",
-        "QUEUE_PATH": "/Users/mohammadhasan/.claude-telegram/queue.json"
+        "CONFIG_PATH": "~/.claude-telegram/config.json",
+        "QUEUE_PATH": "~/.claude-telegram/queue.json"
       }
     }
   }
 }
 ```
 
-### 4. Run the System
+### 5. Run the System
 
 **Using PM2 (Recommended - runs in background with auto-restart):**
 
 ```bash
-cd ~/Desktop/Projects/telegram-claude-integration
-
 # Install PM2 if not already installed
 npm install -g pm2
 
@@ -93,11 +100,11 @@ See [SERVICES.md](SERVICES.md) for detailed PM2 management commands.
 
 ```bash
 # Terminal 1: Start Telegram bot
-cd ~/Desktop/Projects/telegram-claude-integration/telegram-bot
+cd telegram-bot
 npm start
 
 # Terminal 2: Start watcher (optional, for automation)
-cd ~/Desktop/Projects/telegram-claude-integration/watcher
+cd watcher
 npm start
 ```
 

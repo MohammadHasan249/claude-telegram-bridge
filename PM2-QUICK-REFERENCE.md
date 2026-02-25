@@ -52,7 +52,8 @@ Your services are configured in [ecosystem.config.js](ecosystem.config.js):
 After running `pm2 save`, run the startup command PM2 provides:
 
 ```bash
-sudo env PATH=$PATH:/usr/local/bin /usr/local/lib/node_modules/pm2/bin/pm2 startup launchd -u mohammadhasan --hp /Users/mohammadhasan
+pm2 startup
+# PM2 will output a command to run with sudo - copy and execute it
 ```
 
 ## Troubleshooting

@@ -98,9 +98,9 @@ pm2 monit
 
 This shows CPU, memory, and logs for all services in a nice terminal UI.
 
-## Auto-Start on System Boot (macOS)
+## Auto-Start on System Boot
 
-To have PM2 and all services start automatically when your Mac boots:
+To have PM2 and all services start automatically when your system boots:
 
 ### 1. Save Current PM2 Process List
 
@@ -112,16 +112,20 @@ This saves the current running services to be restored on boot.
 
 ### 2. Setup Startup Script
 
-Run this command (requires sudo password):
+Run this command to get the platform-specific startup command:
 ```bash
-sudo env PATH=$PATH:/usr/local/bin /usr/local/lib/node_modules/pm2/bin/pm2 startup launchd -u mohammadhasan --hp /Users/mohammadhasan
+pm2 startup
 ```
 
-This installs a launchd daemon that starts PM2 on boot.
+PM2 will output a command that you need to copy and run with sudo. For example:
+```bash
+# Example output (your command will differ based on your system):
+sudo env PATH=$PATH:/usr/local/bin pm2 startup systemd -u $USER --hp $HOME
+```
 
 ### 3. Verify
 
-Restart your Mac and check if services are running:
+Restart your system and check if services are running:
 ```bash
 pm2 list
 ```
@@ -130,7 +134,7 @@ pm2 list
 
 To remove PM2 from startup:
 ```bash
-pm2 unstartup launchd
+pm2 unstartup
 ```
 
 ## Service Details
