@@ -1,0 +1,16 @@
+{
+  "name": "telegram-claude-watcher",
+  "version": "1.0.0",
+  "description": "Watches Telegram queue and automatically spawns Claude Code",
+  "main": "watcher.js",
+  "scripts": {
+    "start": "node watcher.js",
+    "dev": "nodemon watcher.js"
+  },
+  "dependencies": {
+    "chokidar": "^3.5.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "telegram-claude-integration",
+  "version": "1.0.0",
+  "description": "A system to interact with Claude Code through Telegram using a queue-based approach.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
